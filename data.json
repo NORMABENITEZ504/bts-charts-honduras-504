@@ -1,28 +1,51 @@
 {
- "generado": "2026-12-04T21:51:34+00:00",
+ "generado": "2026-12-04T22:17:36+00:00",
  "fuentes": {
   "spotify": {
    "nombre": "Spotify",
+   "tipo": "spotify",
    "url": "https://kworb.net/spotify/country/hn_daily.html",
-   "fecha_lista": "2026/12/02",
+   "fecha_lista": "2026/12/03",
    "filas": [
     {
-     "pos": 8,
-     "cambio": "+35",
+     "pos": 9,
+     "cambio": "-1",
      "texto": "BTS - SWIM",
-     "url": "https://kworb.net/track/68lbSrXDORS51pmyjZv712.html"
+     "url": "https://kworb.net/track/68lbSrXDORS51pmyjZv712.html",
+     "dias": 259,
+     "pico": "1",
+     "streams": 97,
+     "dif_streams": "14,425",
+     "total": 974
     },
     {
-     "pos": 86,
-     "cambio": "+12",
+     "pos": 28,
+     "cambio": "NEW",
+     "texto": "CODE KUNST - Love is Blind (Feat. Jung Kook of BTS) (w/ Jung Kook)",
+     "url": "https://kworb.net/track/6DBSLZM0XwIeRtlb5RaFw7.html",
+     "dias": 1,
+     "pico": "28",
+     "streams": null,
+     "dif_streams": "10,579",
+     "total": 10579
+    },
+    {
+     "pos": 114,
+     "cambio": "-28",
      "texto": "BTS - NORMAL",
-     "url": "https://kworb.net/track/4B4Q7zfd0aHcuhQBfCRnH5.html"
+     "url": "https://kworb.net/track/4B4Q7zfd0aHcuhQBfCRnH5.html",
+     "dias": 196,
+     "pico": "9",
+     "streams": null,
+     "dif_streams": "6,202",
+     "total": 608
     }
    ],
    "error": null
   },
   "apple": {
    "nombre": "Apple Music",
+   "tipo": "",
    "url": "https://kworb.net/charts/apple_s/hn.html",
    "fecha_lista": null,
    "filas": [],
@@ -30,6 +53,7 @@
   },
   "itunes": {
    "nombre": "iTunes",
+   "tipo": "",
    "url": "https://kworb.net/charts/itunes/hn.html",
    "fecha_lista": null,
    "filas": [],
@@ -37,6 +61,7 @@
   },
   "deezer": {
    "nombre": "Deezer",
+   "tipo": "",
    "url": "https://kworb.net/charts/deezer/hn.html",
    "fecha_lista": null,
    "filas": [],
