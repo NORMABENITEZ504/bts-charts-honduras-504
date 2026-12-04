@@ -21,18 +21,24 @@ h2{margin:0 0 4px;font-size:1.35rem}
 .sub{color:var(--muted);margin:0 0 16px}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
-.card b{display:block;font-size:1.7rem;color:var(--p)}
+.card b.n{display:block;font-size:1.7rem;color:var(--p)}
 .card span{color:var(--muted);font-size:.9rem}
 table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
 th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line)}
 th{background:var(--soft);font-size:.85rem;color:var(--muted);font-weight:600}
+td.r,th.r{text-align:right;white-space:nowrap}
 tr:last-child td{border-bottom:0}
-.pos{font-weight:700;color:var(--p)}
+.pos{font-weight:700;color:var(--p);white-space:nowrap}
+.pos small{display:block;font-weight:600;font-size:.8rem}
 .up{color:var(--ok)}.down{color:var(--bad)}.eq{color:var(--muted)}
 a{color:var(--p)}
 .vacio{background:#fff;border:1px dashed var(--line);border-radius:14px;padding:24px;text-align:center;color:var(--muted)}
 .aviso{background:#fff4d6;border:1px solid #e8c766;border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:.92rem}
 .scroll{overflow-x:auto}
+.perfil h3{margin:0 0 10px;font-size:1.1rem}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:99px;background:var(--soft);text-decoration:none;font-size:.9rem}
+.links a:hover,.links a:focus-visible{background:var(--p);color:#fff;border-color:var(--p)}
 footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
 </style>
 </head>
@@ -47,41 +53,64 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
 
 <script>
 function esc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function cambio(c){
-  if(/^\+/.test(c)) return '<span class="up">▲ '+esc(c.slice(1))+'</span>';
+function fmt(n){return n==null?"–":Number(n).toLocaleString("en-US")}
+function flecha(c){
+  if(/^\+\d/.test(c)) return '<span class="up">▲ '+esc(c.slice(1))+'</span>';
   if(/^-\d/.test(c)) return '<span class="down">▼ '+esc(c.slice(1))+'</span>';
   if(c==="RE") return '<span class="up">Reingreso</span>';
   if(c==="NEW"||c==="NE") return '<span class="up">Nueva</span>';
   return '<span class="eq">– Igual</span>';
 }
-fetch("data.json?v="+Date.now()).then(function(r){return r.json()}).then(function(d){
-  var ids=Object.keys(d.fuentes), main=document.getElementById("main"), nav=document.getElementById("tabs");
+function dif(c){
+  if(/^\+/.test(c)) return '<span class="up">'+esc(c)+'</span>';
+  if(/^-/.test(c)) return '<span class="down">'+esc(c)+'</span>';
+  return '<span class="eq">'+esc(c||"–")+'</span>';
+}
+function cancion(x){return x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.texto)+'</a>':esc(x.texto)}
+
+function tablaSpotify(f){
+  var h='<div class="scroll"><table><thead><tr><th>Pos.</th><th>Canción</th><th class="r">Streams</th><th class="r">Vs. día anterior</th><th class="r">Días en el chart</th></tr></thead><tbody>';
+  f.filas.forEach(function(x){
+    h+='<tr><td class="pos">#'+x.pos+'<small>'+flecha(x.cambio)+'</small></td><td>'+cancion(x)+'</td><td class="r">'+fmt(x.streams)+'</td><td class="r">'+dif(x.dif_streams)+'</td><td class="r">'+fmt(x.dias)+'</td></tr>';
+  });
+  return h+'</tbody></table></div>';
+}
+function tablaGeneral(f){
+  var h='<div class="scroll"><table><thead><tr><th>Pos.</th><th>Canción</th><th>Cambio</th></tr></thead><tbody>';
+  f.filas.forEach(function(x){h+='<tr><td class="pos">#'+x.pos+'</td><td>'+cancion(x)+'</td><td>'+flecha(x.cambio)+'</td></tr>'});
+  return h+'</tbody></table></div>';
+}
+
+Promise.all([
+  fetch("data.json?v="+Date.now()).then(function(r){return r.json()}),
+  fetch("perfiles.json?v="+Date.now()).then(function(r){return r.json()}).catch(function(){return []})
+]).then(function(res){
+  var d=res[0], perfiles=res[1], ids=Object.keys(d.fuentes), main=document.getElementById("main"), nav=document.getElementById("tabs");
   var hora=new Date(d.generado).toLocaleString("es-HN",{timeZone:"America/Tegucigalpa",dateStyle:"long",timeStyle:"short"});
   document.getElementById("actualizado").textContent="Última actualización: "+hora+" (hora de Honduras). Se actualiza cada 4 horas.";
 
-  var inicio='<section id="s-inicio"><h2>Resumen de hoy</h2><p class="sub">Canciones de BTS y sus integrantes en las listas de Honduras.</p><div class="grid">';
+  var h='<section id="s-inicio"><h2>Resumen de hoy</h2><p class="sub">Canciones de BTS y sus integrantes en las listas de Honduras.</p><div class="grid">';
   ids.forEach(function(id){
     var f=d.fuentes[id], n=f.filas.length, mejor=n?Math.min.apply(null,f.filas.map(function(x){return x.pos})):null;
-    inicio+='<div class="card"><span>'+esc(f.nombre)+'</span><b>'+(n?n+(n===1?" canción":" canciones"):"Sin canciones")+'</b><span>'+(n?"Mejor posición: #"+mejor:"Hoy no hay BTS en esta lista")+'</span></div>';
+    h+='<div class="card"><span>'+esc(f.nombre)+'</span><b class="n">'+(n?n+(n===1?" canción":" canciones"):"Sin canciones")+'</b><span>'+(n?"Mejor posición: #"+mejor:"Hoy no hay BTS en esta lista")+'</span></div>';
   });
-  main.innerHTML=inicio+'</div></section>';
+  main.innerHTML=h+'</div></section>';
 
   ids.forEach(function(id){
-    var f=d.fuentes[id], h='<section id="s-'+id+'"><h2>'+esc(f.nombre)+' Honduras</h2><p class="sub">'+(f.fecha_lista?"Lista del "+esc(f.fecha_lista)+". ":"")+'Fuente: <a href="'+esc(f.url)+'" target="_blank" rel="noopener">kworb.net</a></p>';
-    if(f.error) h+='<div class="aviso">No se pudo actualizar esta lista la última vez; se muestran los datos anteriores.</div>';
-    if(!f.filas.length) h+='<div class="vacio">No hay canciones de BTS ni de sus integrantes en esta lista.</div>';
-    else{
-      h+='<div class="scroll"><table><thead><tr><th>Pos.</th><th>Canción</th><th>Cambio</th></tr></thead><tbody>';
-      f.filas.forEach(function(x){
-        var t=x.url?'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+esc(x.texto)+'</a>':esc(x.texto);
-        h+='<tr><td class="pos">#'+x.pos+'</td><td>'+t+'</td><td>'+cambio(x.cambio)+'</td></tr>';
-      });
-      h+='</tbody></table></div>';
-    }
-    main.insertAdjacentHTML("beforeend",h+'</section>');
+    var f=d.fuentes[id], s='<section id="s-'+id+'"><h2>'+esc(f.nombre)+' Honduras</h2><p class="sub">'+(f.fecha_lista?"Lista del "+esc(f.fecha_lista)+". ":"")+'Fuente: <a href="'+esc(f.url)+'" target="_blank" rel="noopener">kworb.net</a></p>';
+    if(f.error) s+='<div class="aviso">No se pudo actualizar esta lista la última vez; se muestran los datos anteriores.</div>';
+    if(!f.filas.length) s+='<div class="vacio">No hay canciones de BTS ni de sus integrantes en esta lista.</div>';
+    else s+=(f.tipo==="spotify"?tablaSpotify(f):tablaGeneral(f));
+    main.insertAdjacentHTML("beforeend",s+'</section>');
   });
 
-  var secs=[["inicio","Inicio"]].concat(ids.map(function(i){return [i,d.fuentes[i].nombre]}));
+  var p='<section id="s-perfiles"><h2>Perfiles y redes</h2><p class="sub">Redes sociales y perfiles de música de BTS y de cada integrante.</p><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">';
+  perfiles.forEach(function(x){
+    p+='<div class="card perfil"><h3>'+esc(x.nombre)+'</h3><div class="links">'+x.enlaces.map(function(l){return '<a href="'+esc(l.url)+'" target="_blank" rel="noopener">'+esc(l.red)+'</a>'}).join("")+'</div></div>';
+  });
+  main.insertAdjacentHTML("beforeend",p+'</div></section>');
+
+  var secs=[["inicio","Inicio"]].concat(ids.map(function(i){return [i,d.fuentes[i].nombre]})).concat([["perfiles","Perfiles y redes"]]);
   nav.innerHTML=secs.map(function(s,i){return '<button role="tab" data-id="'+s[0]+'" aria-selected="'+(i===0)+'">'+esc(s[1])+'</button>'}).join("");
   function ver(id){
     secs.forEach(function(s){document.getElementById("s-"+s[0]).classList.toggle("on",s[0]===id)});

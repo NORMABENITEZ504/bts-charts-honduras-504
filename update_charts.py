@@ -1,5 +1,5 @@
 """Descarga las listas de kworb.net (Honduras), filtra BTS y sus integrantes
-(solistas y colaboraciones) y guarda el resultado en data.json."""
+(solistas y colaboraciones, aunque no sean el artista principal) y guarda data.json."""
 import json, re, sys, os, datetime, urllib.request
 from urllib.parse import urljoin
 from bs4 import BeautifulSoup
@@ -18,26 +18,34 @@ def descargar(url):
         return r.read().decode("utf-8", errors="replace")
 
 
-def artistas_de_celda(cell):
-    """Nombres de artistas (normalizados) de la celda 'Artista - Título (w/ ...)'."""
+def ids_de_celda(cell):
+    return {m.group(1) for a in cell.find_all("a")
+            for m in [re.search(r"/artist/([A-Za-z0-9]+)", a.get("href", ""))] if m}
+
+
+def nombres_de_celda(cell):
+    """Nombres (normalizados) del artista principal y de TODOS los colaboradores."""
     nombres = set()
     for a in cell.find_all("a"):
         if "artist" in a.get("href", ""):
             nombres.add(norm(a.get_text()))
-    if nombres:
-        return nombres
     texto = re.sub(r"\s+", " ", cell.get_text())
     cabeza, _, cola = texto.partition(" - ")
     for p in re.split(r",|&| x | feat\.? | ft\.? | w/ | with ", cabeza, flags=re.I):
         nombres.add(norm(p))
-    m = re.search(r"\((?:w/|feat\.?|ft\.?|with)\s+([^)]*)\)", cola, flags=re.I)
-    if m:
-        for p in re.split(r",|&", m.group(1)):
+    # colaboradores entre paréntesis o corchetes, en cualquier parte del título
+    for m in re.finditer(r"[\(\[]\s*(?:w/|feat\.?|ft\.?|with|con)\s+([^)\]]*)[\)\]]", cola, flags=re.I):
+        for p in re.split(r",|&| y | and ", m.group(1)):
             nombres.add(norm(p))
     return nombres
 
 
-def leer_lista(html, nombres_ok, excluir, base="https://kworb.net/"):
+def num(t):
+    t = re.sub(r"[^\d]", "", t or "")
+    return int(t) if t else None
+
+
+def leer_lista(html, nombres_ok, excluir, base="https://kworb.net/", ids_ok=None, spotify=False):
     soup = BeautifulSoup(html, "html.parser")
     m = re.search(r"\d{4}/\d{2}/\d{2}", soup.get_text(" "))
     fecha = m.group(0) if m else None
@@ -51,18 +59,29 @@ def leer_lista(html, nombres_ok, excluir, base="https://kworb.net/"):
         if celda is None:
             continue
         texto = re.sub(r"\s+", " ", celda.get_text()).strip()
-        if not (artistas_de_celda(celda) & nombres_ok):
+        coincide = bool(nombres_de_celda(celda) & nombres_ok)
+        if ids_ok:
+            coincide = coincide or bool(ids_de_celda(celda) & ids_ok)
+        if not coincide:
             continue
         if any(x and x in norm(texto) for x in excluir):
             continue
         enlace = next((a.get("href") for a in celda.find_all("a") if "track" in a.get("href", "")), None) \
             or next((a.get("href") for a in celda.find_all("a")), None)
-        filas.append({
+        fila = {
             "pos": int(tds[0].get_text(strip=True)),
             "cambio": tds[1].get_text(strip=True),
             "texto": texto,
             "url": urljoin(base, enlace) if enlace else None,
-        })
+        }
+        if spotify and len(tds) >= 7:
+            fila["dias"] = num(tds[3].get_text())
+            fila["pico"] = tds[4].get_text(" ", strip=True)
+            fila["streams"] = num(tds[5].get_text())
+            fila["dif_streams"] = tds[6].get_text(strip=True)
+            if len(tds) >= 10:
+                fila["total"] = num(tds[9].get_text())
+        filas.append(fila)
     return fecha, filas
 
 
@@ -73,19 +92,22 @@ def main():
     if os.path.exists(ruta):
         previo = json.load(open(ruta, encoding="utf-8")).get("fuentes", {})
     nombres_ok = {norm(n) for n in cfg["artistas"]}
+    ids_ok = set(cfg.get("spotify_ids", {}).values())
     excluir = [norm(x) for x in cfg.get("excluir", [])]
     salida = {}
     for f in cfg["fuentes"]:
         if not f.get("url"):
             continue
+        es_spotify = f.get("tipo") == "spotify"
         try:
-            fecha, filas = leer_lista(descargar(f["url"]), nombres_ok, excluir)
-            salida[f["id"]] = {"nombre": f["nombre"], "url": f["url"],
+            fecha, filas = leer_lista(descargar(f["url"]), nombres_ok, excluir,
+                                      ids_ok=ids_ok if es_spotify else None, spotify=es_spotify)
+            salida[f["id"]] = {"nombre": f["nombre"], "tipo": f.get("tipo", ""), "url": f["url"],
                                "fecha_lista": fecha, "filas": filas, "error": None}
             print(f"{f['nombre']}: {len(filas)} canciones de BTS")
         except Exception as e:  # si falla, se conserva la lista anterior
             viejo = previo.get(f["id"], {"filas": [], "fecha_lista": None})
-            salida[f["id"]] = {"nombre": f["nombre"], "url": f["url"],
+            salida[f["id"]] = {"nombre": f["nombre"], "tipo": f.get("tipo", ""), "url": f["url"],
                                "fecha_lista": viejo.get("fecha_lista"),
                                "filas": viejo.get("filas", []), "error": str(e)[:120]}
             print(f"{f['nombre']}: ERROR {e}", file=sys.stderr)

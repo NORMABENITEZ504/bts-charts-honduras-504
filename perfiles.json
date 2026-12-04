@@ -1,0 +1,198 @@
+[
+ {
+  "nombre": "BTS",
+  "enlaces": [
+   {
+    "red": "X",
+    "url": "https://x.com/bts_twt"
+   },
+   {
+    "red": "Instagram",
+    "url": "https://www.instagram.com/bts.bighitofficial"
+   },
+   {
+    "red": "TikTok",
+    "url": "https://www.tiktok.com/@bts_official_bighit"
+   },
+   {
+    "red": "Spotify",
+    "url": "https://open.spotify.com/artist/3Nrfpe0tUJi4K4DXYWgMUX"
+   },
+   {
+    "red": "Deezer",
+    "url": "https://www.deezer.com/mx/artist/6982223"
+   },
+   {
+    "red": "Apple Music",
+    "url": "https://music.apple.com/hn/artist/bts/883131348"
+   }
+  ]
+ },
+ {
+  "nombre": "RM",
+  "enlaces": [
+   {
+    "red": "Instagram",
+    "url": "https://www.instagram.com/rkive"
+   },
+   {
+    "red": "Spotify",
+    "url": "https://open.spotify.com/artist/2auC28zjQyVTsiZKNgPRGs"
+   },
+   {
+    "red": "Deezer",
+    "url": "https://www.deezer.com/mx/artist/83448"
+   },
+   {
+    "red": "Apple Music",
+    "url": "https://music.apple.com/hn/artist/rm/1439549457"
+   }
+  ]
+ },
+ {
+  "nombre": "Jin",
+  "enlaces": [
+   {
+    "red": "Instagram",
+    "url": "https://www.instagram.com/jin"
+   },
+   {
+    "red": "Spotify",
+    "url": "https://open.spotify.com/artist/5vV3bFXnN6D6N3Nj4xRvaV"
+   },
+   {
+    "red": "Deezer",
+    "url": "https://www.deezer.com/mx/artist/150688792"
+   },
+   {
+    "red": "Apple Music",
+    "url": "https://music.apple.com/hn/artist/jin/1191850724"
+   }
+  ]
+ },
+ {
+  "nombre": "SUGA / Agust D",
+  "enlaces": [
+   {
+    "red": "Instagram",
+    "url": "https://www.instagram.com/agustd"
+   },
+   {
+    "red": "Spotify (Agust D)",
+    "url": "https://open.spotify.com/artist/5RmQ8k4l3HZ8JoPb4mNsML"
+   },
+   {
+    "red": "Spotify (SUGA)",
+    "url": "https://open.spotify.com/artist/0ebNdVaOfp6N0oZ1guIxM8"
+   },
+   {
+    "red": "Deezer",
+    "url": "https://www.deezer.com/mx/artist/14728175"
+   },
+   {
+    "red": "Apple Music",
+    "url": "https://music.apple.com/hn/artist/agust-d/1633387333"
+   }
+  ]
+ },
+ {
+  "nombre": "j-hope",
+  "enlaces": [
+   {
+    "red": "Instagram",
+    "url": "https://www.instagram.com/uarmyhope"
+   },
+   {
+    "red": "TikTok",
+    "url": "https://www.tiktok.com/@iamurhope"
+   },
+   {
+    "red": "Spotify",
+    "url": "https://open.spotify.com/artist/0b1sIQumIAsNbqAoIClSpy"
+   },
+   {
+    "red": "Deezer",
+    "url": "https://www.deezer.com/mx/artist/9031142"
+   },
+   {
+    "red": "Apple Music",
+    "url": "https://music.apple.com/hn/artist/j-hope/1354883995"
+   }
+  ]
+ },
+ {
+  "nombre": "Jimin",
+  "enlaces": [
+   {
+    "red": "Instagram",
+    "url": "https://www.instagram.com/j.m"
+   },
+   {
+    "red": "TikTok",
+    "url": "https://www.tiktok.com/@jimin"
+   },
+   {
+    "red": "Spotify",
+    "url": "https://open.spotify.com/artist/1oSPZhvZMIrWW5I41kPkkY"
+   },
+   {
+    "red": "Deezer",
+    "url": "https://www.deezer.com/mx/artist/168047437"
+   },
+   {
+    "red": "Apple Music",
+    "url": "https://music.apple.com/hn/artist/jimin/1620160561"
+   }
+  ]
+ },
+ {
+  "nombre": "V",
+  "enlaces": [
+   {
+    "red": "Instagram",
+    "url": "https://www.instagram.com/thv"
+   },
+   {
+    "red": "TikTok",
+    "url": "https://www.tiktok.com/@tete"
+   },
+   {
+    "red": "Spotify",
+    "url": "https://open.spotify.com/artist/3JsHnjpbhX4SnySpvpa9DK"
+   },
+   {
+    "red": "Deezer",
+    "url": "https://www.deezer.com/mx/artist/134200"
+   },
+   {
+    "red": "Apple Music",
+    "url": "https://music.apple.com/hn/artist/v/1191852113"
+   }
+  ]
+ },
+ {
+  "nombre": "Jung Kook",
+  "enlaces": [
+   {
+    "red": "Instagram",
+    "url": "https://www.instagram.com/mnijungkook"
+   },
+   {
+    "red": "TikTok",
+    "url": "https://www.tiktok.com/@jungkook"
+   },
+   {
+    "red": "Spotify",
+    "url": "https://open.spotify.com/artist/6HaGTQPmzraVmaVxvz6EUc"
+   },
+   {
+    "red": "Deezer",
+    "url": "https://www.deezer.com/mx/artist/9172904"
+   },
+   {
+    "red": "Apple Music",
+    "url": "https://music.apple.com/hn/artist/jung-kook/785052275"
+   }
+  ]
+ }
+]

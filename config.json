@@ -1,11 +1,59 @@
 {
-  "_ayuda": "Para agregar una lista nueva, copia un bloque de 'fuentes'. Si dejas la url vacía, esa lista se ignora.",
-  "artistas": ["BTS", "방탄소년단", "RM", "Jin", "SUGA", "Agust D", "j-hope", "Jimin", "V", "Jung Kook", "정국"],
-  "excluir": [],
-  "fuentes": [
-    { "id": "spotify", "nombre": "Spotify",     "url": "https://kworb.net/spotify/country/hn_daily.html" },
-    { "id": "apple",   "nombre": "Apple Music", "url": "https://kworb.net/charts/apple_s/hn.html" },
-    { "id": "itunes",  "nombre": "iTunes",      "url": "https://kworb.net/charts/itunes/hn.html" },
-    { "id": "deezer",  "nombre": "Deezer",      "url": "https://kworb.net/charts/deezer/hn.html" }
-  ]
+ "_ayuda": "Para agregar una lista nueva, copia un bloque de 'fuentes'. Si dejas la url vacía, esa lista se ignora. En Spotify se busca por el código de artista (spotify_ids), que es exacto; en las demás listas se busca por nombre (artistas).",
+ "artistas": [
+  "BTS",
+  "방탄소년단",
+  "RM",
+  "알엠",
+  "Jin",
+  "진",
+  "SUGA",
+  "Suga",
+  "슈가",
+  "Agust D",
+  "j-hope",
+  "제이홉",
+  "Jimin",
+  "지민",
+  "V",
+  "뷔",
+  "Jung Kook",
+  "Jungkook",
+  "정국"
+ ],
+ "spotify_ids": {
+  "BTS": "3Nrfpe0tUJi4K4DXYWgMUX",
+  "RM": "2auC28zjQyVTsiZKNgPRGs",
+  "Jin": "5vV3bFXnN6D6N3Nj4xRvaV",
+  "Agust D": "5RmQ8k4l3HZ8JoPb4mNsML",
+  "SUGA": "0ebNdVaOfp6N0oZ1guIxM8",
+  "j-hope": "0b1sIQumIAsNbqAoIClSpy",
+  "Jimin": "1oSPZhvZMIrWW5I41kPkkY",
+  "V": "3JsHnjpbhX4SnySpvpa9DK",
+  "Jung Kook": "6HaGTQPmzraVmaVxvz6EUc"
+ },
+ "excluir": [],
+ "fuentes": [
+  {
+   "id": "spotify",
+   "nombre": "Spotify",
+   "tipo": "spotify",
+   "url": "https://kworb.net/spotify/country/hn_daily.html"
+  },
+  {
+   "id": "apple",
+   "nombre": "Apple Music",
+   "url": "https://kworb.net/charts/apple_s/hn.html"
+  },
+  {
+   "id": "itunes",
+   "nombre": "iTunes",
+   "url": "https://kworb.net/charts/itunes/hn.html"
+  },
+  {
+   "id": "deezer",
+   "nombre": "Deezer",
+   "url": "https://kworb.net/charts/deezer/hn.html"
+  }
+ ]
 }
