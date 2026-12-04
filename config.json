@@ -1,0 +1,11 @@
+{
+  "_ayuda": "Para agregar una lista nueva, copia un bloque de 'fuentes'. Si dejas la url vacía, esa lista se ignora.",
+  "artistas": ["BTS", "방탄소년단", "RM", "Jin", "SUGA", "Agust D", "j-hope", "Jimin", "V", "Jung Kook", "정국"],
+  "excluir": [],
+  "fuentes": [
+    { "id": "spotify", "nombre": "Spotify",     "url": "https://kworb.net/spotify/country/hn_daily.html" },
+    { "id": "apple",   "nombre": "Apple Music", "url": "https://kworb.net/charts/apple_s/hn.html" },
+    { "id": "itunes",  "nombre": "iTunes",      "url": "https://kworb.net/charts/itunes/hn.html" },
+    { "id": "deezer",  "nombre": "Deezer",      "url": "https://kworb.net/charts/deezer/hn.html" }
+  ]
+}
