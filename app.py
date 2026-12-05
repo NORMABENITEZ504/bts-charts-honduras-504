@@ -60,23 +60,20 @@ def tabla_spotify(filas):
         "Streams": f.get("streams"),
         "Vs. día anterior": f.get("dif_streams") or "–",
         "Días en el chart": f.get("dias"),
-        "Enlace": f["url"],
     } for f in filas])
     st.dataframe(df, hide_index=True, column_config={
         "Streams": st.column_config.NumberColumn(format="localized"),
         "Días en el chart": st.column_config.NumberColumn(format="localized"),
-        "Enlace": st.column_config.LinkColumn("Enlace", display_text="Abrir"),
     })
 
 
 def tabla_general(filas):
     df = pd.DataFrame([{
-        "Pos.": f["pos"], "Cambio": flecha(f["cambio"]),
-        "Canción": f["texto"], "Enlace": f["url"],
+        "Pos.": f["pos"], "Cambio": flecha(f["cambio"]), "Canción": f["texto"],
     } for f in filas])
-    st.dataframe(df, hide_index=True, column_config={
-        "Enlace": st.column_config.LinkColumn("Enlace", display_text="Abrir"),
-    })
+    if not any(f["cambio"] for f in filas):  # iTunes no trae columna de cambio
+        df = df.drop(columns=["Cambio"])
+    st.dataframe(df, hide_index=True)
 
 
 st.title("💜 BTS Charts Honduras")
@@ -90,7 +87,7 @@ for f in FUENTES:
 
 horas = [d["hora"] for d in datos.values()]
 if horas:
-    st.caption(f"Última actualización: {max(horas)} (hora de Honduras). Se actualiza cada 4 horas.")
+    st.caption(f"Última actualización: {max(horas)} (hora de Honduras)")
 
 pestanas = st.tabs(["Inicio"] + [f["nombre"] for f in FUENTES] + ["Perfiles y redes"])
 
@@ -135,6 +132,3 @@ with pestanas[-1]:
             with st.container(border=True):
                 st.markdown(f"**{p['nombre']}**")
                 st.markdown("  ·  ".join(f"[{l['red']}]({l['url']})" for l in p["enlaces"]))
-
-st.caption("Página de fans, no oficial. Datos de las listas públicas de kworb.net, "
-           "filtrados para BTS y sus integrantes (solistas y colaboraciones).")

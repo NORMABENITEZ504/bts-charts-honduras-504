@@ -33,8 +33,12 @@ def nombres_de_celda(cell):
     cabeza, _, cola = texto.partition(" - ")
     for p in re.split(r",|&| x | feat\.? | ft\.? | w/ | with ", cabeza, flags=re.I):
         nombres.add(norm(p))
-    # colaboradores entre paréntesis o corchetes, en cualquier parte del título
-    for m in re.finditer(r"[\(\[]\s*(?:w/|feat\.?|ft\.?|with|con)\s+([^)\]]*)[\)\]]", cola, flags=re.I):
+    # colaboradores entre paréntesis o corchetes: (feat. X), [with X], (w/ X)
+    for m in re.finditer(r"[\(\[]\s*(?:w/|feat\.?|ft\.?|featuring|with|con)\s+([^)\]]*)[\)\]]", cola, flags=re.I):
+        for p in re.split(r",|&| y | and ", m.group(1)):
+            nombres.add(norm(p))
+    # colaboradores sin paréntesis: "Título ft. X & Y"
+    for m in re.finditer(r"(?:^|\s)(?:w/|feat\.?|ft\.?|featuring)\s+([^()\[\]]+)", cola, flags=re.I):
         for p in re.split(r",|&| y | and ", m.group(1)):
             nombres.add(norm(p))
     return nombres
@@ -45,6 +49,21 @@ def num(t):
     return int(t) if t else None
 
 
+def mapa_columnas(tr):
+    """Posición de cada columna de Spotify leyendo los encabezados de la tabla."""
+    tabla = tr.find_parent("table")
+    cab = tabla.find("tr") if tabla else None
+    celdas = cab.find_all(["th", "td"]) if cab else []
+    m = {}
+    for i, c in enumerate(celdas):
+        t = c.get_text(strip=True).lower()
+        if t == "days": m["dias"] = i
+        elif t == "streams": m["streams"] = i
+        elif t == "streams+": m["dif"] = i
+        elif t == "total": m["total"] = i
+    return m
+
+
 def leer_lista(html, nombres_ok, excluir, base="https://kworb.net/", ids_ok=None, spotify=False):
     soup = BeautifulSoup(html, "html.parser")
     m = re.search(r"\d{4}/\d{2}/\d{2}", soup.get_text(" "))
@@ -52,12 +71,13 @@ def leer_lista(html, nombres_ok, excluir, base="https://kworb.net/", ids_ok=None
     filas = []
     for tr in soup.find_all("tr"):
         tds = tr.find_all("td")
-        if len(tds) < 3 or not tds[0].get_text(strip=True).isdigit():
+        if len(tds) < 2 or not tds[0].get_text(strip=True).isdigit():
             continue
         celda = next((td for td in tds[1:] if " - " in td.get_text() and td.find("a")), None) \
             or next((td for td in tds[1:] if " - " in td.get_text()), None)
         if celda is None:
             continue
+        idx = tds.index(celda)
         texto = re.sub(r"\s+", " ", celda.get_text()).strip()
         coincide = bool(nombres_de_celda(celda) & nombres_ok)
         if ids_ok:
@@ -70,17 +90,19 @@ def leer_lista(html, nombres_ok, excluir, base="https://kworb.net/", ids_ok=None
             or next((a.get("href") for a in celda.find_all("a")), None)
         fila = {
             "pos": int(tds[0].get_text(strip=True)),
-            "cambio": tds[1].get_text(strip=True),
+            "cambio": tds[1].get_text(strip=True) if idx > 1 else "",
             "texto": texto,
             "url": urljoin(base, enlace) if enlace else None,
         }
-        if spotify and len(tds) >= 7:
-            fila["dias"] = num(tds[3].get_text())
-            fila["pico"] = tds[4].get_text(" ", strip=True)
-            fila["streams"] = num(tds[5].get_text())
-            fila["dif_streams"] = tds[6].get_text(strip=True)
-            if len(tds) >= 10:
-                fila["total"] = num(tds[9].get_text())
+        if spotify:
+            cols = mapa_columnas(tr)
+            def celda_n(clave, defecto):
+                i = cols.get(clave, defecto)
+                return tds[i].get_text(" ", strip=True) if i < len(tds) else ""
+            fila["dias"] = num(celda_n("dias", 3))
+            fila["streams"] = num(celda_n("streams", 6))
+            fila["dif_streams"] = celda_n("dif", 7)
+            fila["total"] = num(celda_n("total", 10))
         filas.append(fila)
     return fecha, filas
 
