@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-04T22:26:12+00:00",
+ "generado": "2026-12-05T22:38:02+00:00",
  "fuentes": {
   "spotify": {
    "nombre": "Spotify",
@@ -13,10 +13,9 @@
      "texto": "BTS - SWIM",
      "url": "https://kworb.net/track/68lbSrXDORS51pmyjZv712.html",
      "dias": 259,
-     "pico": "1",
-     "streams": 97,
-     "dif_streams": "14,425",
-     "total": 974
+     "streams": 14425,
+     "dif_streams": "-944",
+     "total": 4760301
     },
     {
      "pos": 28,
@@ -24,9 +23,8 @@
      "texto": "CODE KUNST - Love is Blind (Feat. Jung Kook of BTS) (w/ Jung Kook)",
      "url": "https://kworb.net/track/6DBSLZM0XwIeRtlb5RaFw7.html",
      "dias": 1,
-     "pico": "28",
-     "streams": null,
-     "dif_streams": "10,579",
+     "streams": 10579,
+     "dif_streams": "",
      "total": 10579
     },
     {
@@ -35,10 +33,9 @@
      "texto": "BTS - NORMAL",
      "url": "https://kworb.net/track/4B4Q7zfd0aHcuhQBfCRnH5.html",
      "dias": 196,
-     "pico": "9",
-     "streams": null,
-     "dif_streams": "6,202",
-     "total": 608
+     "streams": 6202,
+     "dif_streams": "-452",
+     "total": 1203261
     }
    ],
    "error": null
@@ -56,7 +53,14 @@
    "tipo": "",
    "url": "https://kworb.net/charts/itunes/hn.html",
    "fecha_lista": null,
-   "filas": [],
+   "filas": [
+    {
+     "pos": 2,
+     "cambio": "",
+     "texto": "CODE KUNST - Love is Blind (feat. Jung Kook)",
+     "url": null
+    }
+   ],
    "error": null
   },
   "deezer": {
