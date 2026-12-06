@@ -1,41 +1,41 @@
 {
- "generado": "2026-12-05T22:38:02+00:00",
+ "generado": "2026-12-06T05:25:16+00:00",
  "fuentes": {
   "spotify": {
    "nombre": "Spotify",
    "tipo": "spotify",
    "url": "https://kworb.net/spotify/country/hn_daily.html",
-   "fecha_lista": "2026/12/03",
+   "fecha_lista": "2026/12/04",
    "filas": [
     {
      "pos": 9,
-     "cambio": "-1",
+     "cambio": "=",
      "texto": "BTS - SWIM",
      "url": "https://kworb.net/track/68lbSrXDORS51pmyjZv712.html",
-     "dias": 259,
-     "streams": 14425,
-     "dif_streams": "-944",
-     "total": 4760301
+     "dias": 260,
+     "streams": 15629,
+     "dif_streams": "+1,204",
+     "total": 4775930
     },
     {
-     "pos": 28,
-     "cambio": "NEW",
+     "pos": 73,
+     "cambio": "-45",
      "texto": "CODE KUNST - Love is Blind (Feat. Jung Kook of BTS) (w/ Jung Kook)",
      "url": "https://kworb.net/track/6DBSLZM0XwIeRtlb5RaFw7.html",
-     "dias": 1,
-     "streams": 10579,
-     "dif_streams": "",
-     "total": 10579
+     "dias": 2,
+     "streams": 7885,
+     "dif_streams": "-2,694",
+     "total": 18464
     },
     {
-     "pos": 114,
-     "cambio": "-28",
+     "pos": 104,
+     "cambio": "+10",
      "texto": "BTS - NORMAL",
      "url": "https://kworb.net/track/4B4Q7zfd0aHcuhQBfCRnH5.html",
-     "dias": 196,
-     "streams": 6202,
-     "dif_streams": "-452",
-     "total": 1203261
+     "dias": 197,
+     "streams": 6619,
+     "dif_streams": "+417",
+     "total": 1209880
     }
    ],
    "error": null
