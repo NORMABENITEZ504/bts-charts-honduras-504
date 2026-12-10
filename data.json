@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-09T22:59:56+00:00",
+ "generado": "2026-12-10T12:35:32+00:00",
  "fuentes": {
   "spotify": {
    "nombre": "Spotify",
@@ -43,14 +43,7 @@
    "tipo": "",
    "url": "https://kworb.net/charts/itunes/hn.html",
    "fecha_lista": null,
-   "filas": [
-    {
-     "pos": 100,
-     "cambio": "",
-     "texto": "CODE KUNST & Jung Kook - Love is Blind",
-     "url": null
-    }
-   ],
+   "filas": [],
    "error": null
   },
   "deezer": {
