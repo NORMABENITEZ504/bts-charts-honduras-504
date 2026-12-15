@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-14T20:20:03+00:00",
+ "generado": "2026-12-15T17:58:17+00:00",
  "fuentes": {
   "spotify": {
    "nombre": "Spotify",
@@ -33,7 +33,20 @@
    "tipo": "",
    "url": "https://kworb.net/charts/itunes/hn.html",
    "fecha_lista": null,
-   "filas": [],
+   "filas": [
+    {
+     "pos": 8,
+     "cambio": "",
+     "texto": "BTS - Epiphany",
+     "url": null
+    },
+    {
+     "pos": 24,
+     "cambio": "",
+     "texto": "CODE KUNST & Jung Kook - Love is Blind",
+     "url": null
+    }
+   ],
    "error": null
   },
   "deezer": {
