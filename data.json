@@ -1,21 +1,21 @@
 {
- "generado": "2026-12-22T15:29:40+00:00",
+ "generado": "2026-12-22T21:12:50+00:00",
  "fuentes": {
   "spotify": {
    "nombre": "Spotify",
    "tipo": "spotify",
    "url": "https://kworb.net/spotify/country/hn_daily.html",
-   "fecha_lista": "2026/12/20",
+   "fecha_lista": "2026/12/21",
    "filas": [
     {
-     "pos": 38,
-     "cambio": "-11",
+     "pos": 67,
+     "cambio": "-29",
      "texto": "BTS - SWIM",
      "url": "https://kworb.net/track/68lbSrXDORS51pmyjZv712.html",
-     "dias": 276,
-     "streams": 8647,
-     "dif_streams": "-1,991",
-     "total": 4955633
+     "dias": 277,
+     "streams": 7366,
+     "dif_streams": "-1,281",
+     "total": 4962999
     }
    ],
    "error": null
