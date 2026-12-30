@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-30T01:06:50+00:00",
+ "generado": "2026-12-30T11:29:34+00:00",
  "fuentes": {
   "spotify": {
    "nombre": "Spotify",
@@ -35,7 +35,31 @@
    "fecha_lista": null,
    "filas": [
     {
-     "pos": 24,
+     "pos": 1,
+     "cambio": "",
+     "texto": "V & Park Hyo Shin - Winter Ahead",
+     "url": null
+    },
+    {
+     "pos": 4,
+     "cambio": "",
+     "texto": "V & Park Hyo Shin - Winter Ahead (YUNSEOKCHEOL TRIO Ver.)",
+     "url": null
+    },
+    {
+     "pos": 5,
+     "cambio": "",
+     "texto": "V & Park Hyo Shin - Winter Ahead (Silent Carol Ver.)",
+     "url": null
+    },
+    {
+     "pos": 6,
+     "cambio": "",
+     "texto": "V & Park Hyo Shin - Winter Ahead (Instrumental)",
+     "url": null
+    },
+    {
+     "pos": 36,
      "cambio": "",
      "texto": "BTS - BTS Cypher 4",
      "url": null
