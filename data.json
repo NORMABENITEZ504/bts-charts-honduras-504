@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-31T00:50:09+00:00",
+ "generado": "2026-12-31T11:51:20+00:00",
  "fuentes": {
   "spotify": {
    "nombre": "Spotify",
@@ -41,31 +41,43 @@
      "url": null
     },
     {
-     "pos": 5,
+     "pos": 11,
+     "cambio": "",
+     "texto": "V - Slow Dancing",
+     "url": null
+    },
+    {
+     "pos": 13,
      "cambio": "",
      "texto": "V - Snow Flower (feat. Peakboy)",
      "url": null
     },
     {
-     "pos": 7,
+     "pos": 14,
+     "cambio": "",
+     "texto": "V - Slow Dancing (Piano Ver.)",
+     "url": null
+    },
+    {
+     "pos": 18,
      "cambio": "",
      "texto": "V & Park Hyo Shin - Winter Ahead (YUNSEOKCHEOL TRIO Ver.)",
      "url": null
     },
     {
-     "pos": 8,
+     "pos": 19,
      "cambio": "",
      "texto": "V & Park Hyo Shin - Winter Ahead (Silent Carol Ver.)",
      "url": null
     },
     {
-     "pos": 9,
+     "pos": 20,
      "cambio": "",
      "texto": "V & Park Hyo Shin - Winter Ahead (Instrumental)",
      "url": null
     },
     {
-     "pos": 40,
+     "pos": 51,
      "cambio": "",
      "texto": "BTS - BTS Cypher 4",
      "url": null
@@ -78,7 +90,14 @@
    "tipo": "",
    "url": "https://kworb.net/charts/deezer/hn.html",
    "fecha_lista": null,
-   "filas": [],
+   "filas": [
+    {
+     "pos": 5,
+     "cambio": "NEW",
+     "texto": "BTS - Hooligan",
+     "url": null
+    }
+   ],
    "error": null
   }
  }
