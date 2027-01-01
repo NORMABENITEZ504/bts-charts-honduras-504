@@ -1,21 +1,21 @@
 {
- "generado": "2026-12-31T19:24:45+00:00",
+ "generado": "2027-01-01T01:07:21+00:00",
  "fuentes": {
   "spotify": {
    "nombre": "Spotify",
    "tipo": "spotify",
    "url": "https://kworb.net/spotify/country/hn_daily.html",
-   "fecha_lista": "2026/12/29",
+   "fecha_lista": "2026/12/30",
    "filas": [
     {
-     "pos": 26,
-     "cambio": "-2",
+     "pos": 67,
+     "cambio": "-41",
      "texto": "BTS - SWIM",
      "url": "https://kworb.net/track/68lbSrXDORS51pmyjZv712.html",
-     "dias": 285,
-     "streams": 10761,
-     "dif_streams": "+11",
-     "total": 5035432
+     "dias": 286,
+     "streams": 8034,
+     "dif_streams": "-2,727",
+     "total": 5043466
     }
    ],
    "error": null
@@ -41,43 +41,43 @@
      "url": null
     },
     {
-     "pos": 12,
+     "pos": 18,
      "cambio": "",
      "texto": "V - Slow Dancing",
      "url": null
     },
     {
-     "pos": 14,
+     "pos": 20,
      "cambio": "",
      "texto": "V - Snow Flower (feat. Peakboy)",
      "url": null
     },
     {
-     "pos": 15,
+     "pos": 21,
      "cambio": "",
      "texto": "V - Slow Dancing (Piano Ver.)",
      "url": null
     },
     {
-     "pos": 19,
+     "pos": 25,
      "cambio": "",
      "texto": "V & Park Hyo Shin - Winter Ahead (YUNSEOKCHEOL TRIO Ver.)",
      "url": null
     },
     {
-     "pos": 20,
+     "pos": 26,
      "cambio": "",
      "texto": "V & Park Hyo Shin - Winter Ahead (Silent Carol Ver.)",
      "url": null
     },
     {
-     "pos": 21,
+     "pos": 27,
      "cambio": "",
      "texto": "V & Park Hyo Shin - Winter Ahead (Instrumental)",
      "url": null
     },
     {
-     "pos": 52,
+     "pos": 58,
      "cambio": "",
      "texto": "BTS - BTS Cypher 4",
      "url": null
