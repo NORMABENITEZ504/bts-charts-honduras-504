@@ -1,5 +1,5 @@
 {
- "generado": "2027-01-02T04:32:54+00:00",
+ "generado": "2027-01-02T15:00:16+00:00",
  "fuentes": {
   "spotify": {
    "nombre": "Spotify",
@@ -41,49 +41,49 @@
      "url": null
     },
     {
-     "pos": 12,
+     "pos": 19,
      "cambio": "",
      "texto": "V & Park Hyo Shin - Winter Ahead",
      "url": null
     },
     {
-     "pos": 33,
+     "pos": 40,
      "cambio": "",
      "texto": "V - Slow Dancing",
      "url": null
     },
     {
-     "pos": 35,
+     "pos": 42,
      "cambio": "",
      "texto": "V - Snow Flower (feat. Peakboy)",
      "url": null
     },
     {
-     "pos": 36,
+     "pos": 43,
      "cambio": "",
      "texto": "V - Slow Dancing (Piano Ver.)",
      "url": null
     },
     {
-     "pos": 40,
+     "pos": 47,
      "cambio": "",
      "texto": "V & Park Hyo Shin - Winter Ahead (YUNSEOKCHEOL TRIO Ver.)",
      "url": null
     },
     {
-     "pos": 41,
+     "pos": 48,
      "cambio": "",
      "texto": "V & Park Hyo Shin - Winter Ahead (Silent Carol Ver.)",
      "url": null
     },
     {
-     "pos": 42,
+     "pos": 49,
      "cambio": "",
      "texto": "V & Park Hyo Shin - Winter Ahead (Instrumental)",
      "url": null
     },
     {
-     "pos": 73,
+     "pos": 80,
      "cambio": "",
      "texto": "BTS - BTS Cypher 4",
      "url": null
@@ -96,14 +96,7 @@
    "tipo": "",
    "url": "https://kworb.net/charts/deezer/hn.html",
    "fecha_lista": null,
-   "filas": [
-    {
-     "pos": 53,
-     "cambio": "-48",
-     "texto": "BTS - Hooligan",
-     "url": null
-    }
-   ],
+   "filas": [],
    "error": null
   }
  }
